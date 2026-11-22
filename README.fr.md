@@ -176,7 +176,7 @@ Installez le paquet Windows complet pour remplacer le runtime natif ; les mises 
 de l’application seule refusent l’ancien ABI. Pour une mise à niveau locale des sources :
 
 ```powershell
-runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.12.0-py3-none-win_amd64.whl
+runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl
 ```
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées

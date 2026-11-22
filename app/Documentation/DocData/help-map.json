@@ -64,7 +64,8 @@
       "headings": [
         "start",
         "models",
-        "storage"
+        "storage",
+        "shared-models"
       ],
       "locale": "fr"
     },

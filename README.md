@@ -147,7 +147,7 @@ This table indexes the main components; it does not replace their complete trans
 
 CyToolsCore **0.12.0** uses **CyMCPSDK 0.7.1** for native CLI, JSONL, HTTP and MCP. Discover all effective options with `ai_communication_status` (`includeOperations: true`). Export wanted task results before cleanup. This first migration requires the full Windows package; application-only updates are for installations that already have the native runtime.
 
-Source-build dependency: `cytools-core @ https://github.com/MrMybal/CyToolsCore/releases/download/v0.12.0/cytools_core-0.12.0-py3-none-win_amd64.whl`. See [developer instructions](app/README.md) for native builds.
+Source-build dependency: `app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl`. See [developer instructions](app/README.md) for native builds.
 
 
 ## Local MCP access
@@ -176,7 +176,7 @@ Install the full Windows package for this native runtime update; app-only update
 the old runtime ABI. For a local source upgrade, install the bundled wheel:
 
 ```powershell
-runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.12.0-py3-none-win_amd64.whl
+runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl
 ```
 
 Export wanted task files before `cy_finish_task`. Task cleanup preserves original inputs,
