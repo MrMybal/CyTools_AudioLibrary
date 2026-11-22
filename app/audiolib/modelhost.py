@@ -178,7 +178,7 @@ class ModelHost:
         if not descriptor.installed:
             raise CyToolError('ModelNotInstalled', descriptor['displayName']+' is not installed', recoverable=True,
                               suggested_action='Install it from the Installation tab or with: python app/download_model.py --model '+descriptor.key)
-        response = self.request('load', {'modelKey': descriptor.key, 'descriptor': descriptor.data, 'modelDir': str(descriptor.install_dir),
+        response = self.request('load', {'modelKey': descriptor.key, 'descriptor': descriptor.data, 'modelDir': str(descriptor.model_dir),
                                          'sources': str(ENGINE_SOURCES), 'device': device_for(descriptor.key, device)}, cancelled, timeout=1800)
         self.loaded[descriptor.key] = {'device': response['device'], 'vramBytes': response.get('vramBytes', 0)}
         if self.on_change: self.on_change(self)

@@ -55,21 +55,63 @@ class Descriptor:
     def receipt(self): return read_json(self.install_dir/'receipt.json') if not self.data.get('localPath') else read_json(USER_CATALOG/(self.key.replace('@', '__')+'.receipt.json'))
 
     @property
-    def installed(self):
+    def _installed_private(self):
         receipt = self.receipt()
         if not receipt.get('verified'): return False
         return all((self.install_dir/item['path']).is_file() and (self.install_dir/item['path']).stat().st_size == item['size']
                    for item in receipt.get('files', []))
 
+    def hub_package(self, receipt=None):
+        from cytools_core.model_assets import package
+        source = self.get('source') or {}
+        blocks = [source, *self.get('auxiliary', [])]
+        if receipt:
+            entries = receipt['files']
+        elif all(block.get('kind') == 'huggingface' for block in blocks):
+            entries = [{**item, 'path': '/'.join(filter(None, (block.get('target'), item['path'])))}
+                       for block in blocks for item in block['files']]
+        else:
+            entries = []
+        return package(self['displayName'], entries, repository=source.get('repo') or self.get('repository', ''),
+                       revision=source.get('revision') or self.get('revision', ''))
+
     @property
-    def model_hash(self): return self.receipt().get('modelHash', '')
+    def shared_dir(self):
+        if self._installed_private or self.custom:
+            return None
+        from shared_models import assets
+        return assets.shared_root(self.hub_package())
+
+    @property
+    def model_dir(self):
+        return self.shared_dir or self.install_dir
+
+    @property
+    def installed(self):
+        return self._installed_private or self.shared_dir is not None
+
+    @property
+    def model_hash(self):
+        receipt = self.receipt()
+        if self._installed_private:
+            return receipt.get('modelHash', '')
+        # Use Hub's checked SHA-256 for every file, so analysis caches remain isolated.
+        root = self.shared_dir
+        if root is None:
+            return ''
+        digest = hashlib.sha256()
+        for item in sorted(self.hub_package()['files'], key=lambda item: item['path']):
+            path = root/item['path']
+            stat = path.stat()
+            digest.update(f"{path}\0{stat.st_size}\0{stat.st_mtime_ns}\0{item.get('sha256', '')}\n".encode())
+        return digest.hexdigest()
 
     def public(self):
         """Serializable view for the UI, the CLI and MCP clients."""
         value = {k: v for k, v in self.data.items() if k not in ('source', 'auxiliary')}
         receipt = self.receipt()
-        value.update(modelKey=self.key, custom=self.custom, installed=self.installed, modelHash=receipt.get('modelHash', ''),
-                     installedRevision=receipt.get('revision', ''), installPath=str(self.install_dir),
+        value.update(modelKey=self.key, custom=self.custom, installed=self.installed, modelHash=self.model_hash,
+                     installedRevision=receipt.get('revision', ''), installPath=str(self.model_dir),
                      downloadSize=sum(item.get('size') or 0 for item in download_items(self)),
                      integrated=bool(self.data.get('adapter')))
         return value

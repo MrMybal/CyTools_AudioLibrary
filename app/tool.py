@@ -416,8 +416,12 @@ def create_runtime(data_dir, **options):
     def op_install_model(context, parameters):
         configure_tls()
         descriptor = registry.get_model(parameters['modelKey'])
-        return installer.install_model(descriptor, accept_license=parameters.get('acceptLicense', False), progress=context.progress,
-                                       cancellation=context.cancellation, log=context.log, repair=parameters.get('repair', False))
+        result = installer.install_model(descriptor, accept_license=parameters.get('acceptLicense', False),
+                                         progress=context.progress, cancellation=context.cancellation,
+                                         log=context.log, repair=parameters.get('repair', False))
+        from cytools_core.model_assets import refresh
+        refresh(context)
+        return result
 
     def op_verify_model(context, parameters):
         return installer.verify_model(registry.get_model(parameters['modelKey']), context.cancellation, context.progress)
@@ -496,6 +500,8 @@ def create_runtime(data_dir, **options):
     register_operations(runtime, ROOT)
     from cytools_core.communication import register_operations as register_communication
     register_communication(runtime)
+    from shared_models import assets, detect_local_models
+    assets.attach(runtime, detect_local_models, APP.parent)
     return runtime
 
 

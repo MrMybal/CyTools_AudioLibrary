@@ -59,7 +59,7 @@ def model_status(descriptor):
     """Structured state for the UI and for AI clients; presence of a folder alone is never 'Installed'."""
     base = {'modelKey': descriptor.key, 'displayName': descriptor['displayName'], 'license': descriptor.get('license', {}),
             'repository': descriptor.get('repository', ''), 'integrated': bool(descriptor.get('adapter')), 'custom': descriptor.custom,
-            'installPath': str(descriptor.install_dir)}
+            'installPath': str(descriptor.model_dir)}
     if descriptor.installed: return {**base, 'state': 'Installed', 'modelHash': descriptor.model_hash}
     if descriptor.custom: return {**base, 'state': 'Missing', 'message': 'The registered local files are no longer present or changed size'}
     if not descriptor.get('adapter'): return {**base, 'state': 'NotIntegrated', 'message': descriptor.get('validation', '')}
@@ -102,6 +102,8 @@ def install_model(descriptor, *, accept_license=False, progress=None, cancellati
         set_state(descriptor, 'LicenseAcceptanceRequired', message=license_info.get('name', ''))
         raise CyToolError('LicenseAcceptanceRequired', 'Read and accept the licence of '+descriptor['displayName']+' before installing: '+license_info.get('url', ''),
                           recoverable=True, suggested_action='Open '+license_info.get('url', '')+', then call install_model with acceptLicense=true (your own decision)')
+    if descriptor.shared_dir is not None:
+        return model_status(descriptor)
     target_root = descriptor.install_dir
     target_root.mkdir(parents=True, exist_ok=True)
     files = planned_files(descriptor)
