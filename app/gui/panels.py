@@ -488,23 +488,8 @@ class UpdatesPanel:
         changed_a = changed_b = False
         auto_check, auto_download = bool(self.settings.get('auto_check')), bool(self.settings.get('auto_download'))
         if cy.begin_card('##application-updates', 'Application'):
-            if cy.begin_properties('##update-settings', 220):
-                cy.property('GitHub repository (owner/name)', 'Updates come from the repository this application is published from. Change it only to follow a fork.')
-                _, self.repository = imgui.input_text('##repository', self.repository)
-                cy.property('Check for updates at startup')
-                changed_a, auto_check = cy.toggle_switch('##auto-check', auto_check)
-                cy.property('Download updates automatically')
-                changed_b, auto_download = cy.toggle_switch('##auto-download', auto_download)
-                cy.end_properties()
-            if cy.icon_text_button('save', 'Save update settings') or changed_a or changed_b:
-                self.settings = save_update_settings({'tool_repository': self.repository.strip(), 'auto_check': auto_check, 'auto_download': auto_download})
-            cy.space(4)
-            ig.begin_disabled(busy)
-            for label, action, icon_name in (('Check application', 'tool-check', 'refresh'), ('Download and verify', 'tool-fetch', 'download'), ('Roll back application', 'tool-rollback', 'back')):
-                if cy.icon_text_button(icon_name, label): self.task.start(action)
-                ig.same_line()
-            ig.new_line(); ig.end_disabled()
-            if state['application'].get('pending'): cy.callout('info', tr('Version ready, activated at next start: ')+str(state['application']['pending']))
+            from cyinstaller_bridge import draw
+            draw(tr, enabled=not busy)
         cy.end_card()
         cy.space(6)
         if cy.begin_card('##engine-updates', 'Engine sources (pinned revisions)'):

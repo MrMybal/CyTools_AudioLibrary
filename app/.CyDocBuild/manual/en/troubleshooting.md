@@ -5,8 +5,14 @@ description: Find a failed installation or operation and preserve useful results
 section: Guide
 order: 70
 parent: overview
-revision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+revision: 01d912f49bbe43d4
 ---
+
+## Search misses a recently added sound {#first-check}
+
+Rescan its folder, then check Analysis Queue for the active model. When analysis completes, try a description of the sound or search by filename to confirm that it is indexed.
 
 ## A model or engine is unavailable {#installation}
 

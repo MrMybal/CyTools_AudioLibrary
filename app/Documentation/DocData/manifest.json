@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "CyTools_AudioLibrary",
   "logo": "assets/app-logo.png",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "defaultLocale": "en",
   "locales": [
     {
@@ -48,6 +48,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "revision": "31a03a357becd790",
       "locale": "en",
       "html": "<h2 id=\"cytools-audiolibrary\">CyTools_AudioLibrary<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/cytools-audiolibrary\" aria-label=\"Link to CyTools_AudioLibrary\">#</a></h2><p>Local intelligent audio library: management, analysis, categorization, and natural language search in large collections of sounds. Your files are never moved, copied, or modified (unless you use the Files tab yourself, see below): a reference library of folders, and everything that the Tool calculates (base, waveforms, embeddings, index) goes into a cache that you place wherever you want.</p>\n<h2 id=\"demarrer\">Start<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/demarrer\" aria-label=\"Link to Start\">#</a></h2><ol start=\"0\">\n<li>Since a GitHub release: download <code>CyTools_AudioLibrary-&lt;version&gt;-windows-x64.zip</code>, extract it where the application is to live (it creates its private environment in this folder), then, only once, open PowerShell in the extracted folder and launch: <code>powershell -ExecutionPolicy Bypass -File app\\Install.ps1</code> It requires Python 3.11 or later and git. The other two files from the release (<code>cytools-app.zip</code> and its <code>.sha256</code>) serve for the Updates tab: do not extract them manually.</li>\n<li>Double-click on CyTools_AudioLibrary.exe (Linux: <code>./CyTools_AudioLibrary.sh</code>, not tested). If a message indicates that the private runtime is missing, it means step 0 was not done.</li>\n<li>Installation Tab: install the AI engine (PyTorch private, several GB), then the desired models. The CySearchAssist-CLAP-1.5B assistant (1.6 GB, default) or its 0.5B version (0.5 GB, lighter) comes from Hugging Face, similar to CyMetaSound. For a model that requires a license, read it and check the acceptance box yourself: the Tool never accepts it on your behalf.</li>\n<li>Library Tab : New library (name + cache folder, e.g. <code>G:\\CyToolsCache\\AudioLibrary</code>), Add a folder as many times as necessary, Rescan all.</li>\n<li>Select the models to use (in the Models panel), then Analyze the library. The Analysis queue tab shows the progress and allows you to Pause / Resume / Cancel / Retry failed jobs.</li>\n<li>Search in natural language, in any language: « large metallic impact with a long reverberation ». Click on a result: waveform, immediate playback, playhead, information, tags, categories, score for each model and corresponding segment.</li>\n</ol>\n<h2 id=\"vos-tags-categories-et-notes-sur-un-son-une-selection-ou-un-dossier\">Your tags, categories, and notes on a sound, a selection, or a folder<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/vos-tags-categories-et-notes-sur-un-son-une-selection-ou-un-dossier\" aria-label=\"Link to Your tags, categories, and notes on a sound, a selection, or a folder\">#</a></h2><ul>\n<li>A sound: Tags and categories tab under the waveform. Add or remove your tags, choose a category, then add the category or remove the category. You can also add a note from 0 to 5, a one-line description, and free-form notes. The description and notes are saved automatically without a button.</li>\n<li>Several sounds: Ctrl+click to add a sound to the selection, Shift+click to select an entire range, Ctrl+A to select all, Esc to clear. The tab becomes Selection (N) and every modification applies to all: tags (each tag already present shows how many sounds it applies to, and can be removed from all with a single click), category, note, favorite, a line added to the notes of each without deleting the existing ones, and Analyze these sounds.</li>\n<li>A folder: on the left panel, an arrow next to a folder opens its subfolders with the number of sounds they contain. A click displays this folder and everything it contains; right-click: Select all sounds in this folder, Analyze this folder, Open this folder. On a sound in the list, right-click &gt; Show only this folder.</li>\n</ul>\n<p>All of this stays in the library database: your audio files are unchanged. To rename files or write tags into them, open File tools and choose The selected sounds.</p>\n<h2 id=\"sortir-des-sons-de-la-bibliotheque-bundle-et-glisser-deposer\">Export sounds from the library: bundle and drag-and-drop<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/sortir-des-sons-de-la-bibliotheque-bundle-et-glisser-deposer\" aria-label=\"Link to Export sounds from the library: bundle and drag-and-drop\">#</a></h2><ul>\n<li>Create a bundle: use the Selection tab or right-click a sound, choose Create a bundle…, then select a destination. Files are copied with a flat layout or their folders preserved. Originals are unchanged. Existing identical files are kept; a different file with the same name receives a numbered name. <code>bundle.json</code> records each file’s source, tags and categories; exporting again to the same destination updates the bundle. Disable <code>bundle.json</code> if you intend to import the whole folder into a game engine. Destinations inside a library or cache are rejected to prevent the exported copies from being indexed again.</li>\n<li>Drag-and-drop: drag a sound or selection out of the window, into Explorer to make copies, or into Unreal Engine&#39;s Content Browser to import them into the project. Only the copy is offered: a drag can never move or delete your originals.</li>\n</ul>\n<h2 id=\"mise-a-jour-automatique-des-bibliotheques\">Automatic library updates<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/mise-a-jour-automatique-des-bibliotheques\" aria-label=\"Link to Automatic library updates\">#</a></h2><p>By default, the application checks in the background (at startup and every 5 minutes) if files have been added, modified, or removed in your folders, and updates the library automatically, including the AI analysis of new sounds. Left panel &gt; Automatic update: Automatically update, Ask me first (a banner appears with a button to Update now) or Disabled. Missing files are hidden, never deleted from the base: if they return or have been moved, they regain their tags.</p>\n<h2 id=\"outils-fichiers-modifient-vos-fichiers-uniquement-a-votre-demande\">File tools (modify your files only at your request)<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/outils-fichiers-modifient-vos-fichiers-uniquement-a-votre-demande\" aria-label=\"Link to File tools (modify your files only at your request)\">#</a></h2><ul>\n<li>Rename misnamed files (<code>sound_01</code>, <code>ZOOM0012</code>...): the tool suggests a name based on the category and tags; you check, correct if needed, and confirm. Nothing is overwritten, and you can undo the last rename. Tags and analysis follow the file.</li>\n<li>Write tags into files (the audio equivalent of EXIF: ID3, Vorbis, MP4) so that other software can read them. The audio is verified to be identical before replacing the original, and a backup is kept in the cache.</li>\n</ul>\n<h2 id=\"apparence\">Appearance<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/apparence\" aria-label=\"Link to Appearance\">#</a></h2><p>Options tab: five themes (Medium gray, default, Light gray, Amber night, Purple, Blue ocean), compact or comfortable layout, and text size. The active filter, displayed folder, and selection appear as pills above the list: a click on the cross removes them. The bottom bar summarizes the library and ongoing tasks.</p>\n<h2 id=\"raccourcis\">Shortcuts<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/raccourcis\" aria-label=\"Link to Shortcuts\">#</a></h2><p>Space: play/pause · Up/Down: previous/next audio (Shift+Up/Down extends the selection) · Ctrl+click, Shift+click, Ctrl+A: multiple selection · Esc: clear selection · right-click on an audio: Find similar sounds · on the waveform: scroll wheel = zoom, Shift+scroll wheel = scroll, click = position, drag = select (then Loop the selection or Find similar sounds to the selection).</p>\n<p>Click on a column header: sort the list by name, duration, type, category, tags, folder, analysis status, and, in search results, by final score or model score; a second click reverses the order. In results, a third click returns to the relevance order of the search. The selected sound remains selected when the order changes.</p>\n<h2 id=\"ou-sont-mes-donnees\">Where are my data?<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/ou-sont-mes-donnees\" aria-label=\"Link to Where are my data?\">#</a></h2><table>\n<thead>\n<tr>\n<th>Folder</th>\n<th>Content</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>data/libraries</code></td>\n<td>portable definition of each library (folders, cache, models, taxonomy)</td>\n</tr>\n<tr>\n<td>chosen cache (default <code>data/cache</code>)</td>\n<td>base, waveforms, embeddings and index, by model and version</td>\n</tr>\n<tr>\n<td><code>data/models</code></td>\n<td>weights of installed models</td>\n</tr>\n<tr>\n<td><code>app/</code></td>\n<td>application files (replaced by updates) · <code>runtime/</code>: private Python, AI engine and staged updates</td>\n</tr>\n</tbody></table>\n<p>Changing the model or version does not erase anything: the old data remains until you delete it (in the File Analysis tab). A reanalysis never deletes your tags or categories.</p>\n",
@@ -100,6 +102,53 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "cytools-audiolibrary",
+          "start": 23,
+          "end": 414
+        },
+        {
+          "anchor": "demarrer",
+          "start": 423,
+          "end": 1998
+        },
+        {
+          "anchor": "vos-tags-categories-et-notes-sur-un-son-une-selection-ou-un-dossier",
+          "start": 2071,
+          "end": 3291
+        },
+        {
+          "anchor": "sortir-des-sons-de-la-bibliotheque-bundle-et-glisser-deposer",
+          "start": 3351,
+          "end": 4199
+        },
+        {
+          "anchor": "mise-a-jour-automatique-des-bibliotheques",
+          "start": 4228,
+          "end": 4697
+        },
+        {
+          "anchor": "outils-fichiers-modifient-vos-fichiers-uniquement-a-votre-demande",
+          "start": 4752,
+          "end": 5207
+        },
+        {
+          "anchor": "apparence",
+          "start": 5221,
+          "end": 5535
+        },
+        {
+          "anchor": "raccourcis",
+          "start": 5548,
+          "end": 6254
+        },
+        {
+          "anchor": "ou-sont-mes-donnees",
+          "start": 6276,
+          "end": 6790
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -130,6 +179,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 209,
+          "end": 623
+        },
+        {
+          "anchor": "requirements",
+          "start": 656,
+          "end": 1033
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -147,15 +208,22 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "revision": "6b592e1919a79d68",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
+      "revision": "853022327210e791",
       "locale": "en",
-      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AudioLibrary.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>The library and waveform player can be used independently of an AI analysis. Semantic search requires the selected model’s analysis data. The analysis engine uses a private environment; each model keeps its own cache and licence conditions.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n",
-      "text": "Start the application # Open CyTools_AudioLibrary.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Engines and models # The library and waveform player can be used independently of an AI analysis. Semantic search requires the selected model’s analysis data. The analysis engine uses a private environment; each model keeps its own cache and licence conditions. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models. Shared models with CyModelHub # Install CyModelHub separately to share models on this computer. At startup the application registers the persistent models it detects. A compatible, verified model can be used at its existing location. Open Options → Shared models to see the last synchronization, review errors or refresh the catalogue. Existing models remain usable when the Hub is unavailable. Through CLI/MCP, use model_hub_sync_status to read the report, model_hub_sync to refresh and model_hub_check to check a model's availability and integrity.",
+      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AudioLibrary.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h3 id=\"cyinstaller-releases\">Install and update with CyInstaller<a class=\"heading-anchor\" href=\"#/en/installation/cyinstaller-releases\" aria-label=\"Link to Install and update with CyInstaller\">#</a></h3><p>Get the Windows setup or the Linux .run/.deb from <a href=\"https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases</a>. The complete portable ZIP contains its own updater and runs from a writable folder. Open <strong>Updates</strong> to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>The library and waveform player can be used independently of an AI analysis. Semantic search requires the selected model’s analysis data. The analysis engine uses a private environment; each model keeps its own cache and licence conditions.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n",
+      "text": "Start the application # Open CyTools_AudioLibrary.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Install and update with CyInstaller # Get the Windows setup or the Linux .run/.deb from GitHub Releases . The complete portable ZIP contains its own updater and runs from a writable folder. Open Updates to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data. Engines and models # The library and waveform player can be used independently of an AI analysis. Semantic search requires the selected model’s analysis data. The analysis engine uses a private environment; each model keeps its own cache and licence conditions. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models. Shared models with CyModelHub # Install CyModelHub separately to share models on this computer. At startup the application registers the persistent models it detects. A compatible, verified model can be used at its existing location. Open Options → Shared models to see the last synchronization, review errors or refresh the catalogue. Existing models remain usable when the Hub is unavailable. Through CLI/MCP, use model_hub_sync_status to read the report, model_hub_sync to refresh and model_hub_check to check a model's availability and integrity.",
       "headings": [
         {
           "id": "start",
           "text": "Start the application",
           "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Install and update with CyInstaller",
+          "level": 3
         },
         {
           "id": "models",
@@ -174,11 +242,39 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 24,
+          "end": 288
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 327,
+          "end": 830
+        },
+        {
+          "anchor": "models",
+          "start": 852,
+          "end": 1331
+        },
+        {
+          "anchor": "storage",
+          "start": 1342,
+          "end": 1581
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1614,
+          "end": 2132
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
         "#/en/guide-readme",
+        "https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest",
         "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide"
@@ -207,6 +303,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 28,
+          "end": 229
+        },
+        {
+          "anchor": "models",
+          "start": 260,
+          "end": 490
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -243,6 +351,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 87,
+          "end": 294
+        },
+        {
+          "anchor": "returns",
+          "start": 305,
+          "end": 422
+        },
+        {
+          "anchor": "behaviour",
+          "start": 446,
+          "end": 624
+        }
       ],
       "languages": [
         "powershell"
@@ -283,6 +408,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 221,
+          "end": 840
+        },
+        {
+          "anchor": "returns",
+          "start": 851,
+          "end": 968
+        },
+        {
+          "anchor": "behaviour",
+          "start": 992,
+          "end": 1175
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -321,6 +463,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 123,
+          "end": 868
+        },
+        {
+          "anchor": "returns",
+          "start": 879,
+          "end": 996
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1020,
+          "end": 1201
+        }
       ],
       "languages": [
         "powershell"
@@ -361,6 +520,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 143,
+          "end": 578
+        },
+        {
+          "anchor": "returns",
+          "start": 589,
+          "end": 706
+        },
+        {
+          "anchor": "behaviour",
+          "start": 730,
+          "end": 916
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -399,6 +575,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 214,
+          "end": 386
+        },
+        {
+          "anchor": "returns",
+          "start": 397,
+          "end": 514
+        },
+        {
+          "anchor": "behaviour",
+          "start": 538,
+          "end": 719
+        }
       ],
       "languages": [
         "powershell"
@@ -439,6 +632,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 123,
+          "end": 326
+        },
+        {
+          "anchor": "returns",
+          "start": 337,
+          "end": 454
+        },
+        {
+          "anchor": "behaviour",
+          "start": 478,
+          "end": 662
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -477,6 +687,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 122,
+          "end": 475
+        },
+        {
+          "anchor": "returns",
+          "start": 486,
+          "end": 603
+        },
+        {
+          "anchor": "behaviour",
+          "start": 627,
+          "end": 809
+        }
       ],
       "languages": [
         "powershell"
@@ -517,6 +744,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 100,
+          "end": 297
+        },
+        {
+          "anchor": "returns",
+          "start": 308,
+          "end": 425
+        },
+        {
+          "anchor": "behaviour",
+          "start": 449,
+          "end": 631
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -555,6 +799,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 123,
+          "end": 240
+        },
+        {
+          "anchor": "returns",
+          "start": 251,
+          "end": 368
+        },
+        {
+          "anchor": "behaviour",
+          "start": 392,
+          "end": 573
+        }
       ],
       "languages": [
         "powershell"
@@ -595,6 +856,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 590,
+          "end": 1194
+        },
+        {
+          "anchor": "returns",
+          "start": 1205,
+          "end": 1322
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1346,
+          "end": 1527
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -633,6 +911,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 175,
+          "end": 621
+        },
+        {
+          "anchor": "returns",
+          "start": 632,
+          "end": 749
+        },
+        {
+          "anchor": "behaviour",
+          "start": 773,
+          "end": 956
+        }
       ],
       "languages": [
         "powershell"
@@ -673,6 +968,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 141,
+          "end": 371
+        },
+        {
+          "anchor": "returns",
+          "start": 382,
+          "end": 499
+        },
+        {
+          "anchor": "behaviour",
+          "start": 523,
+          "end": 700
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -711,6 +1023,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 82,
+          "end": 503
+        },
+        {
+          "anchor": "returns",
+          "start": 514,
+          "end": 631
+        },
+        {
+          "anchor": "behaviour",
+          "start": 655,
+          "end": 835
+        }
       ],
       "languages": [
         "powershell"
@@ -751,6 +1080,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 125,
+          "end": 218
+        },
+        {
+          "anchor": "returns",
+          "start": 229,
+          "end": 346
+        },
+        {
+          "anchor": "behaviour",
+          "start": 370,
+          "end": 552
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -789,6 +1135,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 188,
+          "end": 530
+        },
+        {
+          "anchor": "returns",
+          "start": 541,
+          "end": 658
+        },
+        {
+          "anchor": "behaviour",
+          "start": 682,
+          "end": 863
+        }
       ],
       "languages": [
         "powershell"
@@ -829,6 +1192,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 130,
+          "end": 260
+        },
+        {
+          "anchor": "returns",
+          "start": 271,
+          "end": 388
+        },
+        {
+          "anchor": "behaviour",
+          "start": 412,
+          "end": 594
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -867,6 +1247,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 319,
+          "end": 659
+        },
+        {
+          "anchor": "returns",
+          "start": 670,
+          "end": 787
+        },
+        {
+          "anchor": "behaviour",
+          "start": 811,
+          "end": 991
+        }
       ],
       "languages": [
         "powershell"
@@ -907,6 +1304,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 97,
+          "end": 214
+        },
+        {
+          "anchor": "returns",
+          "start": 225,
+          "end": 342
+        },
+        {
+          "anchor": "behaviour",
+          "start": 366,
+          "end": 548
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -945,6 +1359,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 165,
+          "end": 282
+        },
+        {
+          "anchor": "returns",
+          "start": 293,
+          "end": 410
+        },
+        {
+          "anchor": "behaviour",
+          "start": 434,
+          "end": 613
+        }
       ],
       "languages": [
         "powershell"
@@ -985,6 +1416,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 119,
+          "end": 337
+        },
+        {
+          "anchor": "returns",
+          "start": 348,
+          "end": 465
+        },
+        {
+          "anchor": "behaviour",
+          "start": 489,
+          "end": 667
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1023,6 +1471,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 128,
+          "end": 308
+        },
+        {
+          "anchor": "returns",
+          "start": 319,
+          "end": 436
+        },
+        {
+          "anchor": "behaviour",
+          "start": 460,
+          "end": 641
+        }
       ],
       "languages": [
         "powershell"
@@ -1063,6 +1528,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 160,
+          "end": 1824
+        },
+        {
+          "anchor": "returns",
+          "start": 1835,
+          "end": 1952
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1976,
+          "end": 2158
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1101,6 +1583,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 129,
+          "end": 246
+        },
+        {
+          "anchor": "returns",
+          "start": 257,
+          "end": 374
+        },
+        {
+          "anchor": "behaviour",
+          "start": 398,
+          "end": 580
+        }
       ],
       "languages": [
         "powershell"
@@ -1141,6 +1640,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 111,
+          "end": 289
+        },
+        {
+          "anchor": "returns",
+          "start": 300,
+          "end": 417
+        },
+        {
+          "anchor": "behaviour",
+          "start": 441,
+          "end": 622
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1179,6 +1695,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 153,
+          "end": 361
+        },
+        {
+          "anchor": "returns",
+          "start": 372,
+          "end": 489
+        },
+        {
+          "anchor": "behaviour",
+          "start": 513,
+          "end": 698
+        }
       ],
       "languages": [
         "powershell"
@@ -1219,6 +1752,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 186,
+          "end": 448
+        },
+        {
+          "anchor": "returns",
+          "start": 459,
+          "end": 576
+        },
+        {
+          "anchor": "behaviour",
+          "start": 600,
+          "end": 780
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1257,6 +1807,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 220,
+          "end": 560
+        },
+        {
+          "anchor": "returns",
+          "start": 571,
+          "end": 688
+        },
+        {
+          "anchor": "behaviour",
+          "start": 712,
+          "end": 892
+        }
       ],
       "languages": [
         "powershell"
@@ -1297,6 +1864,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 175,
+          "end": 576
+        },
+        {
+          "anchor": "returns",
+          "start": 587,
+          "end": 704
+        },
+        {
+          "anchor": "behaviour",
+          "start": 728,
+          "end": 908
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1335,6 +1919,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 570,
+          "end": 2123
+        },
+        {
+          "anchor": "returns",
+          "start": 2134,
+          "end": 2251
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2275,
+          "end": 2456
+        }
       ],
       "languages": [
         "powershell"
@@ -1375,6 +1976,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 97,
+          "end": 325
+        },
+        {
+          "anchor": "returns",
+          "start": 336,
+          "end": 453
+        },
+        {
+          "anchor": "behaviour",
+          "start": 477,
+          "end": 663
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1413,6 +2031,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 165,
+          "end": 684
+        },
+        {
+          "anchor": "returns",
+          "start": 695,
+          "end": 812
+        },
+        {
+          "anchor": "behaviour",
+          "start": 836,
+          "end": 1017
+        }
       ],
       "languages": [
         "powershell"
@@ -1453,6 +2088,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 152,
+          "end": 561
+        },
+        {
+          "anchor": "returns",
+          "start": 572,
+          "end": 689
+        },
+        {
+          "anchor": "behaviour",
+          "start": 713,
+          "end": 897
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1491,6 +2143,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 113,
+          "end": 405
+        },
+        {
+          "anchor": "returns",
+          "start": 416,
+          "end": 533
+        },
+        {
+          "anchor": "behaviour",
+          "start": 557,
+          "end": 736
+        }
       ],
       "languages": [
         "powershell"
@@ -1531,6 +2200,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 431,
+          "end": 1380
+        },
+        {
+          "anchor": "returns",
+          "start": 1391,
+          "end": 1508
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1532,
+          "end": 1713
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1569,6 +2255,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 88,
+          "end": 568
+        },
+        {
+          "anchor": "returns",
+          "start": 579,
+          "end": 696
+        },
+        {
+          "anchor": "behaviour",
+          "start": 720,
+          "end": 902
+        }
       ],
       "languages": [
         "powershell"
@@ -1609,6 +2312,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 73,
+          "end": 229
+        },
+        {
+          "anchor": "returns",
+          "start": 240,
+          "end": 357
+        },
+        {
+          "anchor": "behaviour",
+          "start": 381,
+          "end": 561
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1647,6 +2367,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 376,
+          "end": 909
+        },
+        {
+          "anchor": "returns",
+          "start": 920,
+          "end": 1037
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1061,
+          "end": 1243
+        }
       ],
       "languages": [
         "powershell"
@@ -1706,6 +2443,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 15,
+          "end": 350
+        },
+        {
+          "anchor": "mcp",
+          "start": 357,
+          "end": 562
+        },
+        {
+          "anchor": "task-files",
+          "start": 576,
+          "end": 780
+        },
+        {
+          "anchor": "operations",
+          "start": 794,
+          "end": 1324
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1348,
+          "end": 2332
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2352,
+          "end": 4062
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1758,10 +2527,12 @@
       "description": "Organize and search local sound collections without moving the originals. Browse folders, listen to waveforms, add your own tags and notes, and use compatible audio models for semantic search.",
       "section": "Guide",
       "order": 0,
-      "revision": "859fe85cb5e2f09a",
+      "previous": "",
+      "next": "installation#start",
+      "revision": "b7a5d6af6ccc18a7",
       "locale": "en",
-      "html": "<p>Organize and search local sound collections without moving the originals. Browse folders, listen to waveforms, add your own tags and notes, and use compatible audio models for semantic search.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><ol>\n<li>Create a library and choose its cache folder. Add the audio folders you want to reference, then scan the library.</li>\n<li>Install the analysis engine and the models you want in Installation. Select the models and analyze the library; follow progress in Analysis Queue.</li>\n<li>Describe a sound in the search bar. Select a result to listen, inspect its matching segment and edit tags. Export a bundle to copy a selection elsewhere.</li>\n</ol>\n<p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
-      "text": "Organize and search local sound collections without moving the originals. Browse folders, listen to waveforms, add your own tags and notes, and use compatible audio models for semantic search. Getting started # Create a library and choose its cache folder. Add the audio folders you want to reference, then scan the library. Install the analysis engine and the models you want in Installation. Select the models and analyze the library; follow progress in Analysis Queue. Describe a sound in the search bar. Select a result to listen, inspect its matching segment and edit tags. Export a bundle to copy a selection elsewhere. Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
+      "html": "<p>Organize and search local sound collections without moving the originals. Browse folders, listen to waveforms, add your own tags and notes, and use compatible audio models for semantic search.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><p>Work through this sequence with a short or disposable example before running a large job.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Index a small folder</strong><p>Create a library and choose its cache folder. Add the audio folders you want to reference, then scan the library.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>Its files appear in the library after the scan.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>Confirm the folder is enabled and check its scan status.</p>\n</div></details></li><li><strong class=\"step-title\">Analyze the library</strong><p>Install the analysis engine and the models you want in Installation. Select the models and analyze the library; follow progress in Analysis Queue.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>Analysis Queue shows jobs for the selected models.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>Check Installation if a model is missing or needs access approval.</p>\n</div></details></li><li><strong class=\"step-title\">Find and reuse a sound</strong><p>Describe a sound in the search bar. Select a result to listen, inspect its matching segment and edit tags. Export a bundle to copy a selection elsewhere.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>A result can be auditioned and included in an exported bundle.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"First workflow\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Index a small folder</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Analyze the library</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Find and reuse a sound</tspan></text></svg><figcaption>First workflow</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Read the diagram explanation</summary><p>See what comes before the first result.</p><p>Elements: Index a small folder · Analyze the library · Find and reuse a sound</p><ol><li>Index a small folder → Analyze the library</li><li>Analyze the library → Find and reuse a sound</li></ol></details></figure><p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
+      "text": "Organize and search local sound collections without moving the originals. Browse folders, listen to waveforms, add your own tags and notes, and use compatible audio models for semantic search. Getting started # Work through this sequence with a short or disposable example before running a large job. Index a small folder Create a library and choose its cache folder. Add the audio folders you want to reference, then scan the library. Expected result Its files appear in the library after the scan. If this step fails Confirm the folder is enabled and check its scan status. Analyze the library Install the analysis engine and the models you want in Installation. Select the models and analyze the library; follow progress in Analysis Queue. Expected result Analysis Queue shows jobs for the selected models. If this step fails Check Installation if a model is missing or needs access approval. Find and reuse a sound Describe a sound in the search bar. Select a result to listen, inspect its matching segment and edit tags. Export a bundle to copy a selection elsewhere. Expected result A result can be auditioned and included in an exported bundle. Index a small folder Analyze the library Find and reuse a sound First workflow Read the diagram explanation See what comes before the first result. Elements: Index a small folder · Analyze the library · Find and reuse a sound Index a small folder → Analyze the library Analyze the library → Find and reuse a sound Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
       "headings": [
         {
           "id": "getting-started",
@@ -1775,6 +2546,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 211,
+          "end": 1487
+        },
+        {
+          "anchor": "topics",
+          "start": 1505,
+          "end": 1597
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -1807,7 +2590,7 @@
         "assets/223ad4561798ae26.png"
       ],
       "links": [],
-      "kind": "media"
+      "kind": "guide"
     },
     {
       "id": "settings",
@@ -1838,6 +2621,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 13,
+          "end": 208
+        },
+        {
+          "anchor": "configurations",
+          "start": 225,
+          "end": 618
+        },
+        {
+          "anchor": "help",
+          "start": 637,
+          "end": 848
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -1851,11 +2651,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "revision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "revision": "01d912f49bbe43d4",
       "locale": "en",
-      "html": "<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
-      "text": "A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
+      "html": "<h2 id=\"first-check\">Search misses a recently added sound<a class=\"heading-anchor\" href=\"#/en/troubleshooting/first-check\" aria-label=\"Link to Search misses a recently added sound\">#</a></h2><p>Rescan its folder, then check Analysis Queue for the active model. When analysis completes, try a description of the sound or search by filename to confirm that it is indexed.</p>\n<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
+      "text": "Search misses a recently added sound # Rescan its folder, then check Analysis Queue for the active model. When analysis completes, try a description of the sound or search by filename to confirm that it is indexed. A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "Search misses a recently added sound",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "A model or engine is unavailable",
@@ -1873,6 +2680,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 39,
+          "end": 214
+        },
+        {
+          "anchor": "installation",
+          "start": 250,
+          "end": 503
+        },
+        {
+          "anchor": "jobs",
+          "start": 536,
+          "end": 842
+        },
+        {
+          "anchor": "outputs",
+          "start": 861,
+          "end": 1093
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -1886,6 +2715,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "sourceRevision": "31a03a357becd790",
       "locale": "fr",
       "html": "<h2 id=\"cytools-audiolibrary\">CyTools_AudioLibrary<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/cytools-audiolibrary\" aria-label=\"Lien vers CyTools_AudioLibrary\">#</a></h2><p>Bibliothèque audio locale intelligente : gestion, analyse, catégorisation et recherche en langage naturel dans de grandes collections de sons. Vos fichiers ne sont jamais déplacés, copiés ni modifiés (sauf si vous utilisez vous-même l&#39;onglet <em>Outils fichiers</em>, voir plus bas) : une bibliothèque <em>référence</em> des dossiers, et tout ce que le Tool calcule (base, waveforms, embeddings, index) va dans un cache que vous placez où vous voulez.</p>\n<h2 id=\"demarrer\">Démarrer<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/demarrer\" aria-label=\"Lien vers Démarrer\">#</a></h2><ol start=\"0\">\n<li><strong>Depuis une release GitHub</strong> : téléchargez <code>CyTools_AudioLibrary-&lt;version&gt;-windows-x64.zip</code>, décompressez-le là où l&#39;application doit vivre (elle crée son environnement privé dans ce dossier), puis, une seule fois, ouvrez PowerShell dans le dossier décompressé et lancez : <code>powershell -ExecutionPolicy Bypass -File app\\Install.ps1</code> Il faut Python 3.11 ou plus récent et git. Les deux autres fichiers de la release (<code>cytools-app.zip</code> et son <code>.sha256</code>) servent à l&#39;onglet <em>Mises à jour</em> : ne les décompressez pas à la main.</li>\n<li>Double-cliquez sur <strong>CyTools_AudioLibrary.exe</strong> (Linux : <code>./CyTools_AudioLibrary.sh</code>, non testé). Si un message indique que le runtime privé est absent, c&#39;est que l&#39;étape 0 n&#39;a pas été faite.</li>\n<li>Onglet <strong>Installation</strong> : installez le <em>moteur IA</em> (PyTorch privé, plusieurs Go), puis les modèles voulus. L&#39;assistant de recherche <em>CySearchAssist-CLAP-1.5B</em> (1,6 Go, par défaut) ou sa version <em>0.5B</em> (0,5 Go, plus légère) vient de Hugging Face, comme dans CyMetaSound. Pour un modèle dont la licence l&#39;exige, lisez-la et cochez vous-même la case d&#39;acceptation : le Tool ne l&#39;accepte jamais à votre place.</li>\n<li>Onglet <strong>Bibliothèque</strong> : <em>Nouvelle bibliothèque</em> (nom + dossier du cache, par ex. <code>G:\\CyToolsCache\\AudioLibrary</code>), <em>Ajouter un dossier</em> autant de fois que nécessaire, <em>Tout rescanner</em>.</li>\n<li>Cochez les modèles à utiliser (panneau <em>Modèles</em>), puis <em>Analyser la bibliothèque</em>. L&#39;onglet <strong>File d&#39;analyse</strong> montre l&#39;avancement et permet Pause / Reprendre / Annuler / Réessayer les échecs.</li>\n<li>Recherchez en langage naturel, dans n&#39;importe quelle langue : « gros impact métallique très lourd avec une longue réverbération ». Cliquez un résultat : waveform, lecture immédiate, tête de lecture, informations, tags, catégories, score de chaque modèle et segment correspondant.</li>\n</ol>\n<h2 id=\"vos-tags-categories-et-notes-sur-un-son-une-selection-ou-un-dossier\">Vos tags, catégories et notes, sur un son, une sélection ou un dossier<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/vos-tags-categories-et-notes-sur-un-son-une-selection-ou-un-dossier\" aria-label=\"Lien vers Vos tags, catégories et notes, sur un son, une sélection ou un dossier\">#</a></h2><ul>\n<li><strong>Un son</strong> : onglet <em>Tags et catégories</em> sous la waveform. Ajoutez ou retirez vos tags, choisissez une catégorie puis <em>Ajouter la catégorie</em> ou <em>Retirer la catégorie</em>, une note de 0 à 5, une description d&#39;une ligne et des notes libres. Description et notes s&#39;enregistrent seules, sans bouton.</li>\n<li><strong>Plusieurs sons</strong> : Ctrl+clic pour ajouter un son à la sélection, Maj+clic pour prendre toute une plage, Ctrl+A pour toute la liste, Échap pour vider. L&#39;onglet devient <em>Sélection (N)</em> et chaque modification s&#39;applique à tous : tags (chaque tag déjà présent affiche combien de sons le portent, et se retire de tous d&#39;un clic), catégorie, note, favori, une ligne ajoutée aux notes de chacun sans effacer l&#39;existant, et <em>Analyser ces sons</em>.</li>\n<li><strong>Un dossier</strong> : panneau gauche, la flèche d&#39;un dossier ouvre ses sous-dossiers avec leur nombre de sons. Un clic affiche ce dossier et tout ce qu&#39;il contient ; clic droit : <em>Sélectionner tous les sons de ce dossier</em>, <em>Analyser ce dossier</em>, <em>Ouvrir le dossier</em>. Sur un son de la liste, clic droit &gt; <em>Afficher seulement ce dossier</em>.</li>\n</ul>\n<p>Tout cela reste dans la base de la bibliothèque : vos fichiers audio ne sont pas modifiés. Pour renommer ou écrire les tags dans les fichiers eux-mêmes, onglet <em>Outils fichiers</em>, choix <em>Les sons sélectionnés</em>.</p>\n<h2 id=\"sortir-des-sons-de-la-bibliotheque-bundle-et-glisser-deposer\">Sortir des sons de la bibliothèque : bundle et glisser-déposer<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/sortir-des-sons-de-la-bibliotheque-bundle-et-glisser-deposer\" aria-label=\"Lien vers Sortir des sons de la bibliothèque : bundle et glisser-déposer\">#</a></h2><ul>\n<li><strong>Créer un bundle</strong> : onglet <em>Sélection</em> ou clic droit sur un son, <em>Créer un bundle…</em>, puis choisissez un dossier. Les sons y sont <strong>copiés</strong>, à plat ou en gardant leurs dossiers. Les originaux ne sont ni déplacés ni modifiés, et rien n&#39;est écrasé : un fichier identique déjà présent est laissé tel quel, un fichier différent du même nom reçoit un nom numéroté. <code>bundle.json</code> liste chaque fichier avec sa source, ses tags et ses catégories ; refaire un bundle dans le même dossier le complète. Décochez <code>bundle.json</code> si vous importez ensuite tout le dossier dans un moteur de jeu. Un dossier situé dans une de vos bibliothèques ou dans un cache est refusé : les copies y seraient indexées.</li>\n<li><strong>Glisser-déposer</strong> : faites glisser un son, ou la sélection, hors de la fenêtre, vers l&#39;Explorateur pour en faire des copies, ou vers le <em>Content Browser</em> d&#39;Unreal Engine pour les importer dans le projet. Seule la copie est proposée : un glisser ne peut jamais déplacer ni effacer vos originaux.</li>\n</ul>\n<h2 id=\"mise-a-jour-automatique-des-bibliotheques\">Mise à jour automatique des bibliothèques<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/mise-a-jour-automatique-des-bibliotheques\" aria-label=\"Lien vers Mise à jour automatique des bibliothèques\">#</a></h2><p>Par défaut, l&#39;application vérifie en arrière-plan (au démarrage puis toutes les 5 minutes) si des fichiers ont été ajoutés, modifiés ou retirés dans vos dossiers, et met la bibliothèque à jour toute seule, y compris l&#39;analyse IA des nouveaux sons. Panneau gauche &gt; <em>Mise à jour automatique</em> : <em>Mettre à jour automatiquement</em>, <em>Me demander d&#39;abord</em> (un bandeau apparaît avec un bouton <em>Mettre à jour maintenant</em>) ou <em>Désactivée</em>. Les fichiers disparus sont masqués, jamais supprimés de la base : s&#39;ils reviennent ou ont été déplacés, ils retrouvent leurs tags.</p>\n<h2 id=\"outils-fichiers-modifient-vos-fichiers-uniquement-a-votre-demande\">Outils fichiers (modifient vos fichiers, uniquement à votre demande)<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/outils-fichiers-modifient-vos-fichiers-uniquement-a-votre-demande\" aria-label=\"Lien vers Outils fichiers (modifient vos fichiers, uniquement à votre demande)\">#</a></h2><ul>\n<li><strong>Renommer les fichiers mal nommés</strong> (<code>sound_01</code>, <code>ZOOM0012</code>...) : le Tool propose un nom à partir de la catégorie et des tags ; vous cochez, corrigez si besoin, confirmez. Rien n&#39;est écrasé, <em>Annuler le dernier renommage</em> existe, et les tags et analyses suivent le fichier.</li>\n<li><strong>Écrire les tags dans les fichiers</strong> (l&#39;équivalent audio de l&#39;EXIF : ID3, Vorbis, MP4) pour que d&#39;autres logiciels les lisent. L&#39;audio est vérifié identique avant de remplacer l&#39;original, et une sauvegarde est gardée dans le cache.</li>\n</ul>\n<h2 id=\"apparence\">Apparence<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/apparence\" aria-label=\"Lien vers Apparence\">#</a></h2><p>Onglet <em>Options</em> : cinq thèmes (<em>Gris moyen</em>, par défaut, <em>Gris clair</em>, <em>Nuit ambre</em>, <em>Violet</em>, <em>Bleu marine</em>), densité <em>Compacte</em> ou <em>Confortable</em> et taille du texte. Le filtre actif, le dossier affiché et la sélection apparaissent en pastilles au-dessus de la liste : un clic sur la croix les retire. La barre du bas résume la bibliothèque et les tâches en cours.</p>\n<h2 id=\"raccourcis\">Raccourcis<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/raccourcis\" aria-label=\"Lien vers Raccourcis\">#</a></h2><p>Espace : lecture/pause · Haut/Bas : son précédent/suivant (Maj+Haut/Bas étend la sélection) · Ctrl+clic, Maj+clic, Ctrl+A : sélection multiple · Échap : vider la sélection · clic droit sur un son : <em>Trouver des sons similaires</em> · sur la waveform : molette = zoom, Maj+molette = défilement, clic = positionner, glisser = sélectionner (puis <em>Boucler la sélection</em> ou <em>Trouver des sons similaires à la sélection</em>).</p>\n<p>Clic sur l&#39;en-tête d&#39;une colonne : trier la liste par nom, durée, type, catégorie, tags, dossier, état d&#39;analyse et, dans les résultats d&#39;une recherche, par score final ou par score d&#39;un modèle ; un second clic inverse l&#39;ordre. Dans les résultats, un troisième clic revient à l&#39;ordre de pertinence de la recherche. Le son sélectionné reste sélectionné quand l&#39;ordre change.</p>\n<h2 id=\"ou-sont-mes-donnees\">Où sont mes données ?<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/ou-sont-mes-donnees\" aria-label=\"Lien vers Où sont mes données ?\">#</a></h2><table>\n<thead>\n<tr>\n<th>Dossier</th>\n<th>Contenu</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>data/libraries</code></td>\n<td>définition portable de chaque bibliothèque (dossiers, cache, modèles, taxonomie)</td>\n</tr>\n<tr>\n<td>cache choisi (défaut <code>data/cache</code>)</td>\n<td>base, waveforms, embeddings et index, <strong>par modèle et par version</strong></td>\n</tr>\n<tr>\n<td><code>data/models</code></td>\n<td>poids des modèles installés</td>\n</tr>\n<tr>\n<td><code>app/</code></td>\n<td>application (remplaçable par une mise à jour) · <code>runtime/</code> : Python privé, moteur IA, mises à jour</td>\n</tr>\n</tbody></table>\n<p>Changer de modèle ou de version n&#39;efface rien : les anciennes données restent jusqu&#39;à ce que vous les supprimiez (onglet <em>File d&#39;analyse</em>). Une réanalyse ne supprime jamais vos tags ni vos catégories.</p>\n",
@@ -1938,6 +2769,53 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "cytools-audiolibrary",
+          "start": 23,
+          "end": 457
+        },
+        {
+          "anchor": "demarrer",
+          "start": 469,
+          "end": 2207
+        },
+        {
+          "anchor": "vos-tags-categories-et-notes-sur-un-son-une-selection-ou-un-dossier",
+          "start": 2281,
+          "end": 3528
+        },
+        {
+          "anchor": "sortir-des-sons-de-la-bibliotheque-bundle-et-glisser-deposer",
+          "start": 3594,
+          "end": 4560
+        },
+        {
+          "anchor": "mise-a-jour-automatique-des-bibliotheques",
+          "start": 4605,
+          "end": 5157
+        },
+        {
+          "anchor": "outils-fichiers-modifient-vos-fichiers-uniquement-a-votre-demande",
+          "start": 5229,
+          "end": 5725
+        },
+        {
+          "anchor": "apparence",
+          "start": 5738,
+          "end": 6093
+        },
+        {
+          "anchor": "raccourcis",
+          "start": 6107,
+          "end": 6887
+        },
+        {
+          "anchor": "ou-sont-mes-donnees",
+          "start": 6912,
+          "end": 7463
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -1969,6 +2847,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 254,
+          "end": 748
+        },
+        {
+          "anchor": "requirements",
+          "start": 777,
+          "end": 1226
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -1987,15 +2877,22 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "sourceRevision": "6b592e1919a79d68",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
+      "sourceRevision": "853022327210e791",
       "locale": "fr",
-      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AudioLibrary.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>La bibliothèque et le lecteur de formes d’onde s’utilisent indépendamment d’une analyse IA. La recherche sémantique exige les données d’analyse du modèle sélectionné. Le moteur possède un environnement privé ; chaque modèle conserve son cache et ses conditions de licence.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n",
-      "text": "Démarrer l’application # Ouvrez CyTools_AudioLibrary.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Moteurs et modèles # La bibliothèque et le lecteur de formes d’onde s’utilisent indépendamment d’une analyse IA. La recherche sémantique exige les données d’analyse du modèle sélectionné. Le moteur possède un environnement privé ; chaque modèle conserve son cache et ses conditions de licence. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants. Modèles partagés avec CyModelHub # Installez CyModelHub séparément pour partager les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son emplacement actuel. Ouvrez Options → Modèles partagés pour consulter la dernière synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants restent utilisables si le Hub est indisponible. Dans la CLI ou via MCP, utilisez model_hub_sync_status pour consulter le résultat, model_hub_sync pour actualiser et model_hub_check pour vérifier la disponibilité et l’intégrité d’un modèle.",
+      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AudioLibrary.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h3 id=\"cyinstaller-releases\">Installer et mettre à jour avec CyInstaller<a class=\"heading-anchor\" href=\"#/fr/installation/cyinstaller-releases\" aria-label=\"Lien vers Installer et mettre à jour avec CyInstaller\">#</a></h3><p>Les installateurs Windows et Linux .run/.deb sont disponibles via <a href=\"https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">les releases GitHub</a>. Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez <strong>Mises à jour</strong> pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>La bibliothèque et le lecteur de formes d’onde s’utilisent indépendamment d’une analyse IA. La recherche sémantique exige les données d’analyse du modèle sélectionné. Le moteur possède un environnement privé ; chaque modèle conserve son cache et ses conditions de licence.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n",
+      "text": "Démarrer l’application # Ouvrez CyTools_AudioLibrary.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Installer et mettre à jour avec CyInstaller # Les installateurs Windows et Linux .run/.deb sont disponibles via les releases GitHub . Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez Mises à jour pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données. Moteurs et modèles # La bibliothèque et le lecteur de formes d’onde s’utilisent indépendamment d’une analyse IA. La recherche sémantique exige les données d’analyse du modèle sélectionné. Le moteur possède un environnement privé ; chaque modèle conserve son cache et ses conditions de licence. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants. Modèles partagés avec CyModelHub # Installez CyModelHub séparément pour partager les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son emplacement actuel. Ouvrez Options → Modèles partagés pour consulter la dernière synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants restent utilisables si le Hub est indisponible. Dans la CLI ou via MCP, utilisez model_hub_sync_status pour consulter le résultat, model_hub_sync pour actualiser et model_hub_check pour vérifier la disponibilité et l’intégrité d’un modèle.",
       "headings": [
         {
           "id": "start",
           "text": "Démarrer l’application",
           "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Installer et mettre à jour avec CyInstaller",
+          "level": 3
         },
         {
           "id": "models",
@@ -2014,15 +2911,43 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 25,
+          "end": 284
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 331,
+          "end": 882
+        },
+        {
+          "anchor": "models",
+          "start": 904,
+          "end": 1451
+        },
+        {
+          "anchor": "storage",
+          "start": 1463,
+          "end": 1702
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1738,
+          "end": 2356
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
         "#/fr/guide-readme",
+        "https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest",
         "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide",
-      "revision": "2fc02ed6cae4"
+      "revision": "16e5f67f2715"
     },
     {
       "id": "licenses",
@@ -2048,6 +2973,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 31,
+          "end": 243
+        },
+        {
+          "anchor": "models",
+          "start": 274,
+          "end": 545
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2085,6 +3022,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 90,
+          "end": 316
+        },
+        {
+          "anchor": "returns",
+          "start": 327,
+          "end": 447
+        },
+        {
+          "anchor": "behaviour",
+          "start": 472,
+          "end": 662
+        }
       ],
       "languages": [
         "powershell"
@@ -2126,6 +3080,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 268,
+          "end": 976
+        },
+        {
+          "anchor": "returns",
+          "start": 987,
+          "end": 1107
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1132,
+          "end": 1327
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2165,6 +3136,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 131,
+          "end": 974
+        },
+        {
+          "anchor": "returns",
+          "start": 985,
+          "end": 1105
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1130,
+          "end": 1323
+        }
       ],
       "languages": [
         "powershell"
@@ -2206,6 +3194,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 195,
+          "end": 678
+        },
+        {
+          "anchor": "returns",
+          "start": 689,
+          "end": 809
+        },
+        {
+          "anchor": "behaviour",
+          "start": 834,
+          "end": 1032
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2245,6 +3250,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 263,
+          "end": 459
+        },
+        {
+          "anchor": "returns",
+          "start": 470,
+          "end": 590
+        },
+        {
+          "anchor": "behaviour",
+          "start": 615,
+          "end": 808
+        }
       ],
       "languages": [
         "powershell"
@@ -2286,6 +3308,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 149,
+          "end": 373
+        },
+        {
+          "anchor": "returns",
+          "start": 384,
+          "end": 504
+        },
+        {
+          "anchor": "behaviour",
+          "start": 529,
+          "end": 725
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2325,6 +3364,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 151,
+          "end": 547
+        },
+        {
+          "anchor": "returns",
+          "start": 558,
+          "end": 678
+        },
+        {
+          "anchor": "behaviour",
+          "start": 703,
+          "end": 897
+        }
       ],
       "languages": [
         "powershell"
@@ -2366,6 +3422,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 127,
+          "end": 346
+        },
+        {
+          "anchor": "returns",
+          "start": 357,
+          "end": 477
+        },
+        {
+          "anchor": "behaviour",
+          "start": 502,
+          "end": 696
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2405,6 +3478,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 118,
+          "end": 238
+        },
+        {
+          "anchor": "returns",
+          "start": 249,
+          "end": 369
+        },
+        {
+          "anchor": "behaviour",
+          "start": 394,
+          "end": 587
+        }
       ],
       "languages": [
         "powershell"
@@ -2446,6 +3536,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 667,
+          "end": 1356
+        },
+        {
+          "anchor": "returns",
+          "start": 1367,
+          "end": 1487
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1512,
+          "end": 1705
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2485,6 +3592,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 201,
+          "end": 673
+        },
+        {
+          "anchor": "returns",
+          "start": 684,
+          "end": 804
+        },
+        {
+          "anchor": "behaviour",
+          "start": 829,
+          "end": 1024
+        }
       ],
       "languages": [
         "powershell"
@@ -2526,6 +3650,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 165,
+          "end": 418
+        },
+        {
+          "anchor": "returns",
+          "start": 429,
+          "end": 549
+        },
+        {
+          "anchor": "behaviour",
+          "start": 574,
+          "end": 763
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2565,6 +3706,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 96,
+          "end": 555
+        },
+        {
+          "anchor": "returns",
+          "start": 566,
+          "end": 686
+        },
+        {
+          "anchor": "behaviour",
+          "start": 711,
+          "end": 903
+        }
       ],
       "languages": [
         "powershell"
@@ -2606,6 +3764,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 130,
+          "end": 232
+        },
+        {
+          "anchor": "returns",
+          "start": 243,
+          "end": 363
+        },
+        {
+          "anchor": "behaviour",
+          "start": 388,
+          "end": 582
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2645,6 +3820,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 232,
+          "end": 598
+        },
+        {
+          "anchor": "returns",
+          "start": 609,
+          "end": 729
+        },
+        {
+          "anchor": "behaviour",
+          "start": 754,
+          "end": 947
+        }
       ],
       "languages": [
         "powershell"
@@ -2686,6 +3878,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 195,
+          "end": 340
+        },
+        {
+          "anchor": "returns",
+          "start": 351,
+          "end": 471
+        },
+        {
+          "anchor": "behaviour",
+          "start": 496,
+          "end": 690
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2725,6 +3934,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 374,
+          "end": 765
+        },
+        {
+          "anchor": "returns",
+          "start": 776,
+          "end": 896
+        },
+        {
+          "anchor": "behaviour",
+          "start": 921,
+          "end": 1113
+        }
       ],
       "languages": [
         "powershell"
@@ -2766,6 +3992,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 112,
+          "end": 232
+        },
+        {
+          "anchor": "returns",
+          "start": 243,
+          "end": 363
+        },
+        {
+          "anchor": "behaviour",
+          "start": 388,
+          "end": 582
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2805,6 +4048,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 181,
+          "end": 301
+        },
+        {
+          "anchor": "returns",
+          "start": 312,
+          "end": 432
+        },
+        {
+          "anchor": "behaviour",
+          "start": 457,
+          "end": 648
+        }
       ],
       "languages": [
         "powershell"
@@ -2846,6 +4106,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 165,
+          "end": 410
+        },
+        {
+          "anchor": "returns",
+          "start": 421,
+          "end": 541
+        },
+        {
+          "anchor": "behaviour",
+          "start": 566,
+          "end": 756
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2885,6 +4162,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 167,
+          "end": 368
+        },
+        {
+          "anchor": "returns",
+          "start": 379,
+          "end": 499
+        },
+        {
+          "anchor": "behaviour",
+          "start": 524,
+          "end": 717
+        }
       ],
       "languages": [
         "powershell"
@@ -2926,6 +4220,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 189,
+          "end": 1977
+        },
+        {
+          "anchor": "returns",
+          "start": 1988,
+          "end": 2108
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2133,
+          "end": 2327
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2965,6 +4276,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 161,
+          "end": 281
+        },
+        {
+          "anchor": "returns",
+          "start": 292,
+          "end": 412
+        },
+        {
+          "anchor": "behaviour",
+          "start": 437,
+          "end": 631
+        }
       ],
       "languages": [
         "powershell"
@@ -3006,6 +4334,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 129,
+          "end": 328
+        },
+        {
+          "anchor": "returns",
+          "start": 339,
+          "end": 459
+        },
+        {
+          "anchor": "behaviour",
+          "start": 484,
+          "end": 677
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3045,6 +4390,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 193,
+          "end": 422
+        },
+        {
+          "anchor": "returns",
+          "start": 433,
+          "end": 553
+        },
+        {
+          "anchor": "behaviour",
+          "start": 578,
+          "end": 775
+        }
       ],
       "languages": [
         "powershell"
@@ -3086,6 +4448,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 238,
+          "end": 516
+        },
+        {
+          "anchor": "returns",
+          "start": 527,
+          "end": 647
+        },
+        {
+          "anchor": "behaviour",
+          "start": 672,
+          "end": 864
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3125,6 +4504,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 257,
+          "end": 655
+        },
+        {
+          "anchor": "returns",
+          "start": 666,
+          "end": 786
+        },
+        {
+          "anchor": "behaviour",
+          "start": 811,
+          "end": 1003
+        }
       ],
       "languages": [
         "powershell"
@@ -3166,6 +4562,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 207,
+          "end": 679
+        },
+        {
+          "anchor": "returns",
+          "start": 690,
+          "end": 810
+        },
+        {
+          "anchor": "behaviour",
+          "start": 835,
+          "end": 1027
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3205,6 +4618,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 748,
+          "end": 2477
+        },
+        {
+          "anchor": "returns",
+          "start": 2488,
+          "end": 2608
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2633,
+          "end": 2826
+        }
       ],
       "languages": [
         "powershell"
@@ -3246,6 +4676,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 108,
+          "end": 363
+        },
+        {
+          "anchor": "returns",
+          "start": 374,
+          "end": 494
+        },
+        {
+          "anchor": "behaviour",
+          "start": 519,
+          "end": 717
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3285,6 +4732,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 181,
+          "end": 745
+        },
+        {
+          "anchor": "returns",
+          "start": 756,
+          "end": 876
+        },
+        {
+          "anchor": "behaviour",
+          "start": 901,
+          "end": 1094
+        }
       ],
       "languages": [
         "powershell"
@@ -3326,6 +4790,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 173,
+          "end": 618
+        },
+        {
+          "anchor": "returns",
+          "start": 629,
+          "end": 749
+        },
+        {
+          "anchor": "behaviour",
+          "start": 774,
+          "end": 970
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3365,6 +4846,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 121,
+          "end": 465
+        },
+        {
+          "anchor": "returns",
+          "start": 476,
+          "end": 596
+        },
+        {
+          "anchor": "behaviour",
+          "start": 621,
+          "end": 812
+        }
       ],
       "languages": [
         "powershell"
@@ -3406,6 +4904,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 542,
+          "end": 1661
+        },
+        {
+          "anchor": "returns",
+          "start": 1672,
+          "end": 1792
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1817,
+          "end": 2010
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3445,6 +4960,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 101,
+          "end": 664
+        },
+        {
+          "anchor": "returns",
+          "start": 675,
+          "end": 795
+        },
+        {
+          "anchor": "behaviour",
+          "start": 820,
+          "end": 1014
+        }
       ],
       "languages": [
         "powershell"
@@ -3486,6 +5018,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 77,
+          "end": 233
+        },
+        {
+          "anchor": "returns",
+          "start": 244,
+          "end": 364
+        },
+        {
+          "anchor": "behaviour",
+          "start": 389,
+          "end": 581
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3525,6 +5074,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 455,
+          "end": 1079
+        },
+        {
+          "anchor": "returns",
+          "start": 1090,
+          "end": 1210
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1235,
+          "end": 1429
+        }
       ],
       "languages": [
         "powershell"
@@ -3585,6 +5151,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 20,
+          "end": 368
+        },
+        {
+          "anchor": "mcp",
+          "start": 375,
+          "end": 591
+        },
+        {
+          "anchor": "task-files",
+          "start": 614,
+          "end": 850
+        },
+        {
+          "anchor": "operations",
+          "start": 864,
+          "end": 1394
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1418,
+          "end": 2527
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2546,
+          "end": 4424
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3638,10 +5236,12 @@
       "description": "Organisez et recherchez vos collections de sons sans déplacer les originaux. Parcourez les dossiers, écoutez les formes d’onde, ajoutez vos tags et vos notes, puis utilisez des modèles audio compatibles pour la recherche sémantiqu",
       "section": "Guide",
       "order": 0,
-      "sourceRevision": "859fe85cb5e2f09a",
+      "previous": "",
+      "next": "installation#start",
+      "sourceRevision": "b7a5d6af6ccc18a7",
       "locale": "fr",
-      "html": "<p>Organisez et recherchez vos collections de sons sans déplacer les originaux. Parcourez les dossiers, écoutez les formes d’onde, ajoutez vos tags et vos notes, puis utilisez des modèles audio compatibles pour la recherche sémantique.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><ol>\n<li>Créez une bibliothèque et choisissez son dossier de cache. Ajoutez les dossiers audio à référencer, puis lancez l’analyse des fichiers.</li>\n<li>Installez le moteur d’analyse et les modèles souhaités dans Installation. Sélectionnez les modèles et analysez la bibliothèque ; suivez la progression dans Analysis Queue.</li>\n<li>Décrivez un son dans la recherche. Sélectionnez un résultat pour l’écouter, examiner le passage correspondant et modifier ses tags. Exportez un bundle pour copier une sélection ailleurs.</li>\n</ol>\n<p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
-      "text": "Organisez et recherchez vos collections de sons sans déplacer les originaux. Parcourez les dossiers, écoutez les formes d’onde, ajoutez vos tags et vos notes, puis utilisez des modèles audio compatibles pour la recherche sémantique. Premiers pas # Créez une bibliothèque et choisissez son dossier de cache. Ajoutez les dossiers audio à référencer, puis lancez l’analyse des fichiers. Installez le moteur d’analyse et les modèles souhaités dans Installation. Sélectionnez les modèles et analysez la bibliothèque ; suivez la progression dans Analysis Queue. Décrivez un son dans la recherche. Sélectionnez un résultat pour l’écouter, examiner le passage correspondant et modifier ses tags. Exportez un bundle pour copier une sélection ailleurs. Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
+      "html": "<p>Organisez et recherchez vos collections de sons sans déplacer les originaux. Parcourez les dossiers, écoutez les formes d’onde, ajoutez vos tags et vos notes, puis utilisez des modèles audio compatibles pour la recherche sémantique.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><p>Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Indexer un petit dossier</strong><p>Créez une bibliothèque et choisissez son dossier de cache. Ajoutez les dossiers audio à référencer, puis lancez l’analyse des fichiers.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Ses fichiers apparaissent dans la bibliothèque après l’analyse du dossier.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Vérifiez que le dossier est activé et consultez l’état du scan.</p>\n</div></details></li><li><strong class=\"step-title\">Analyser la bibliothèque</strong><p>Installez le moteur d’analyse et les modèles souhaités dans Installation. Sélectionnez les modèles et analysez la bibliothèque ; suivez la progression dans Analysis Queue.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>La file d’analyse affiche les traitements des modèles sélectionnés.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Consultez Installation si un modèle est absent ou nécessite une autorisation.</p>\n</div></details></li><li><strong class=\"step-title\">Trouver et réutiliser un son</strong><p>Décrivez un son dans la recherche. Sélectionnez un résultat pour l’écouter, examiner le passage correspondant et modifier ses tags. Exportez un bundle pour copier une sélection ailleurs.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Vous pouvez écouter un résultat et l’ajouter à un lot exporté.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"Premier parcours\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Indexer un petit dossier</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Analyser la bibliothèque</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"27\">Trouver et réutiliser un</tspan><tspan x=\"675\" y=\"43\">son</tspan></text></svg><figcaption>Premier parcours</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Lire l’explication du schéma</summary><p>Visualisez les étapes qui précèdent le premier résultat.</p><p>Éléments: Indexer un petit dossier · Analyser la bibliothèque · Trouver et réutiliser un son</p><ol><li>Indexer un petit dossier → Analyser la bibliothèque</li><li>Analyser la bibliothèque → Trouver et réutiliser un son</li></ol></details></figure><p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
+      "text": "Organisez et recherchez vos collections de sons sans déplacer les originaux. Parcourez les dossiers, écoutez les formes d’onde, ajoutez vos tags et vos notes, puis utilisez des modèles audio compatibles pour la recherche sémantique. Premiers pas # Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important. Indexer un petit dossier Créez une bibliothèque et choisissez son dossier de cache. Ajoutez les dossiers audio à référencer, puis lancez l’analyse des fichiers. Résultat attendu Ses fichiers apparaissent dans la bibliothèque après l’analyse du dossier. Si cette étape échoue Vérifiez que le dossier est activé et consultez l’état du scan. Analyser la bibliothèque Installez le moteur d’analyse et les modèles souhaités dans Installation. Sélectionnez les modèles et analysez la bibliothèque ; suivez la progression dans Analysis Queue. Résultat attendu La file d’analyse affiche les traitements des modèles sélectionnés. Si cette étape échoue Consultez Installation si un modèle est absent ou nécessite une autorisation. Trouver et réutiliser un son Décrivez un son dans la recherche. Sélectionnez un résultat pour l’écouter, examiner le passage correspondant et modifier ses tags. Exportez un bundle pour copier une sélection ailleurs. Résultat attendu Vous pouvez écouter un résultat et l’ajouter à un lot exporté. Indexer un petit dossier Analyser la bibliothèque Trouver et réutiliser un son Premier parcours Lire l’explication du schéma Visualisez les étapes qui précèdent le premier résultat. Éléments: Indexer un petit dossier · Analyser la bibliothèque · Trouver et réutiliser un son Indexer un petit dossier → Analyser la bibliothèque Analyser la bibliothèque → Trouver et réutiliser un son Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
       "headings": [
         {
           "id": "getting-started",
@@ -3655,6 +5255,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 248,
+          "end": 1770
+        },
+        {
+          "anchor": "topics",
+          "start": 1794,
+          "end": 1900
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -3666,7 +5278,7 @@
         "#/fr/operations"
       ],
       "kind": "guide",
-      "revision": "2203dfb3c9cd"
+      "revision": "a6b310a5d084"
     },
     {
       "id": "screenshots",
@@ -3688,7 +5300,7 @@
         "assets/223ad4561798ae26.png"
       ],
       "links": [],
-      "kind": "media",
+      "kind": "guide",
       "revision": "b855f0dd5643"
     },
     {
@@ -3720,6 +5332,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 12,
+          "end": 231
+        },
+        {
+          "anchor": "configurations",
+          "start": 257,
+          "end": 723
+        },
+        {
+          "anchor": "help",
+          "start": 744,
+          "end": 971
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -3734,11 +5363,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "sourceRevision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "sourceRevision": "01d912f49bbe43d4",
       "locale": "fr",
-      "html": "<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
-      "text": "Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
+      "html": "<h2 id=\"first-check\">Un son récemment ajouté ne ressort pas<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/first-check\" aria-label=\"Lien vers Un son récemment ajouté ne ressort pas\">#</a></h2><p>Relancez le scan du dossier, puis vérifiez la file d’analyse pour le modèle actif. Une fois l’analyse terminée, décrivez le son ou cherchez son nom de fichier pour vérifier qu’il est indexé.</p>\n<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
+      "text": "Un son récemment ajouté ne ressort pas # Relancez le scan du dossier, puis vérifiez la file d’analyse pour le modèle actif. Une fois l’analyse terminée, décrivez le son ou cherchez son nom de fichier pour vérifier qu’il est indexé. Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "Un son récemment ajouté ne ressort pas",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "Un modèle ou un moteur est indisponible",
@@ -3756,12 +5392,34 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 41,
+          "end": 231
+        },
+        {
+          "anchor": "installation",
+          "start": 274,
+          "end": 546
+        },
+        {
+          "anchor": "jobs",
+          "start": 593,
+          "end": 929
+        },
+        {
+          "anchor": "outputs",
+          "start": 952,
+          "end": 1207
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [],
       "kind": "guide",
-      "revision": "b8429b595585"
+      "revision": "5b98fa5e6b42"
     },
     {
       "id": "python-create-runtime-create-runtime",
@@ -3788,6 +5446,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 138,
+          "end": 190
+        },
+        {
+          "anchor": "returns",
+          "start": 201,
+          "end": 277
+        }
       ],
       "languages": [
         "python"
@@ -3822,6 +5492,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 166,
+          "end": 220
+        },
+        {
+          "anchor": "returns",
+          "start": 230,
+          "end": 316
+        }
       ],
       "languages": [
         "python"

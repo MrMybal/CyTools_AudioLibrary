@@ -5,8 +5,14 @@ description: Identifiez un échec d’installation ou de traitement et conservez
 section: Guide
 order: 70
 parent: overview
-sourceRevision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+sourceRevision: 01d912f49bbe43d4
 ---
+
+## Un son récemment ajouté ne ressort pas {#first-check}
+
+Relancez le scan du dossier, puis vérifiez la file d’analyse pour le modèle actif. Une fois l’analyse terminée, décrivez le son ou cherchez son nom de fichier pour vérifier qu’il est indexé.
 
 ## Un modèle ou un moteur est indisponible {#installation}
 

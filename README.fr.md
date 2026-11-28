@@ -1,4 +1,9 @@
 <table width="100%">
+
+## Releases CyInstaller
+
+Consultez les [releases GitHub](https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest) pour le setup Windows et les paquets Linux. Utilisez le ZIP portable complet pour déplacer le Tool. Ouvrez Mises à jour pour démarrer le moteur CyInstaller de cette copie. Le mode GitHub vérifie les fichiers en HTTPS avec SHA-256. Sauvegardez data avant de migrer vers une nouvelle copie gérée.
+
   <tr>
     <td width="300" align="left" valign="top">
       <a href="https://mrmybal.github.io/CyTools_AudioLibrary/?lang=fr">Site web</a><br>
@@ -111,8 +116,8 @@ Les dépendances de base exactes sont dans [app/requirements.txt](app/requiremen
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyToolsCore 0.14.1](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
-| [CyMCPSDK 0.7.1](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | CLI, JSONL, HTTP et MCP natifs. |
+| [CyToolsCore 0.14.2](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
+| [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | CLI, JSONL, HTTP et MCP natifs. |
 | [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT](LICENCES/CyUI-MIT.txt) | Modules Python d’interface sélectionnés et inclus. |
 | [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](LICENCES/CyDoc-MIT.txt) | Lecteur local inclus ; Node/npm servent uniquement à la rédaction/génération. |
 | [Dear ImGui / imgui-bundle](https://github.com/pthom/imgui_bundle) | [MIT + notices des composants](https://github.com/pthom/imgui_bundle/blob/main/LICENSE) | Rendu de l’interface et composants natifs inclus. |
@@ -145,7 +150,7 @@ Ce tableau indexe les principaux composants sans remplacer leurs notices transit
 
 ## Communication IA native
 
-CyToolsCore **0.12.0** utilise **CyMCPSDK 0.7.1** pour la CLI, JSONL, HTTP et MCP natifs. Consultez toutes les options effectives avec `ai_communication_status` (`includeOperations: true`). Exportez les résultats à conserver avant le nettoyage des tâches. Cette première migration nécessite le paquet Windows complet ; les mises à jour de l’application seule concernent les installations ayant déjà le runtime natif.
+CyToolsCore **0.12.0** utilise **CyMCPSDK 0.7.5** pour la CLI, JSONL, HTTP et MCP natifs. Consultez toutes les options effectives avec `ai_communication_status` (`includeOperations: true`). Exportez les résultats à conserver avant le nettoyage des tâches. Cette première migration nécessite le paquet Windows complet ; les mises à jour de l’application seule concernent les installations ayant déjà le runtime natif.
 
 
 ## Accès MCP local
@@ -176,7 +181,7 @@ Installez le paquet Windows complet pour remplacer le runtime natif ; les mises 
 de l’application seule refusent l’ancien ABI. Pour une mise à niveau locale des sources :
 
 ```powershell
-runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl
+runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.2-py3-none-win_amd64.whl
 ```
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées
@@ -186,7 +191,11 @@ Cette mise à jour est validée sur Windows x64 ; les builds natifs Linux/macOS 
 
 ## Modèles partagés avec CyModelHub
 
-Avec CyToolsCore 0.14.1, l’application enregistre ses modèles locaux dans le catalogue
+Avec CyToolsCore 0.14.2, l’application enregistre ses modèles locaux dans le catalogue
 CyModelHub en arrière-plan à l’ouverture. Elle réutilise les chemins partagés des modèles
 compatibles qu’elle peut vérifier. L’onglet Options affiche le statut et permet de relancer
 la synchronisation. Le service CyModelHub s’installe séparément.
+
+[Moteurs locaux et distants CyEIP](app/Docs/EnginePeer.fr.md).
+
+[Premiers pas dans le manuel hors ligne](app/Documentation/Documentation.html#/fr/overview/getting-started). Dans l’application, appuyez sur **F1** pour ouvrir l’aide locale.

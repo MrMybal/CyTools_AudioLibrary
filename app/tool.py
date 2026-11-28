@@ -502,10 +502,16 @@ def create_runtime(data_dir, **options):
     register_communication(runtime)
     from shared_models import assets, detect_local_models
     assets.attach(runtime, detect_local_models, APP.parent)
+    from engine_peer import attach as attach_engine_peer
+    attach_engine_peer(runtime)
     return runtime
 
 
 if __name__ == '__main__':
+    import sys
+    if '--engine-host' in sys.argv[1:]:
+        from engine_peer import serve
+        raise SystemExit(serve(create_runtime, sys.argv[1:]))
     argv = sys.argv[1:]
     if '--data-dir' not in argv: argv = ['--data-dir', str(ROOT/'data/jobs'), *argv]
     raise SystemExit(run_cli(create_runtime, argv))

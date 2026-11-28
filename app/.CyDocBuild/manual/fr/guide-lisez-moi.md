@@ -5,6 +5,8 @@ description: Utilisez l’application étape par étape.
 section: Guide
 order: 10
 parent: overview
+previous: installation#start
+next: troubleshooting
 sourceRevision: 31a03a357becd790
 ---
 

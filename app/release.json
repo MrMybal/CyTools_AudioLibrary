@@ -1,6 +1,6 @@
 {
   "toolId": "cy.tool.audiolibrary",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "runtime_abi": "cpython312-base2-torch2.8-core0141-native",
   "repository": "MrMybal/CyTools_AudioLibrary",
   "notes": "An application release replaces app/ only. runtime_abi changes when requirements.txt or the engine pins change in an incompatible way."

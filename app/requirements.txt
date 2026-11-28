@@ -1,8 +1,8 @@
 # Base of the application: CyToolsCore, Dear ImGui interface, CLI, MCP, library
 # scanning, decoding, waveform cache and playback. No AI framework here: the
 # engine (PyTorch, transformers) is installed separately by setup_backend.py.
-cytools-core==0.14.1 ; sys_platform == "win32"
-cytools-core==0.14.1 ; sys_platform != "win32"
+cytools-core==0.14.2 ; sys_platform == "win32"
+cytools-core==0.14.2 ; sys_platform != "win32"
 numpy>=1.26,<3
 scipy>=1.11,<2
 Pillow>=10,<12
