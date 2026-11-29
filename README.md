@@ -1,9 +1,4 @@
 <table width="100%">
-
-## CyInstaller releases
-
-Windows setup and Linux packages are published in [GitHub Releases](https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest). Use the complete portable ZIP for a movable copy. Updates opens the CyInstaller engine belonging to this copy. GitHub mode verifies release assets over HTTPS using SHA-256. Keep a backup of data when adopting a fresh managed copy.
-
   <tr>
     <td width="300" align="left" valign="top">
       <a href="https://mrmybal.github.io/CyTools_AudioLibrary/">Website</a><br>
@@ -17,22 +12,30 @@ Windows setup and Linux packages are published in [GitHub Releases](https://gith
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Application version</sub><br><a href="VERSION.md"><strong>0.1.7</strong></a><br><strong>EXPERIMENTAL</strong></p>
-      <p><a href="https://github.com/MrMybal/CyTools_AudioLibrary/releases/download/v0.1.7/CyTools_AudioLibrary-0.1.7-windows-x64.zip"><strong>Download</strong></a><br><sub>Windows x64 · portable</sub></p>
+      <p><sub>Application version</sub><br><a href="https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest"><strong>0.1.9</strong></a><br><strong>EXPERIMENTAL</strong></p>
+      <p><a href="https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest"><strong>Download</strong></a><br><sub>Windows x64 · Linux x64</sub></p>
     </td>
   </tr>
 </table>
 
 <h1 align="center">CyTools AudioLibrary</h1>
 
+## CyInstaller releases
+
+Windows setup and Linux packages are published in [GitHub Releases](https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest). Use the complete portable ZIP for a movable copy. Updates opens the CyInstaller engine belonging to this copy. GitHub mode verifies release assets over HTTPS using SHA-256. Keep a backup of data when adopting a fresh managed copy.
+
+The Windows setup and Linux `.run` suggest a folder named `CyTools_AudioLibrary`. For a per-user install, the default is `%LOCALAPPDATA%\Programs\CyTools_AudioLibrary` on Windows and `~/.local/opt/CyTools_AudioLibrary` on Linux. The installer lets you choose another available directory you can write to. The `.deb` uses paths managed by APT and stores working data in the user's XDG data directory.
+
+If a previous installation occupies the target or you want to move a managed installation, close the app and back up your settings and data outside the program folder. Use that installation's uninstaller, keep your data, then run setup in an available directory and restore the backup. Keep the `_cyinstall/` directory with a portable copy when moving it.
+
 Maintained by **Cyberalien**.
 
 
 Explore your own sound collection with waveforms, tags and natural-language search. Your folders stay where they are. For sound designers, editors and anyone working with a growing collection of audio files.
 
-> **EXPERIMENTAL · 0.1.7**
+> **EXPERIMENTAL · 0.1.9**
 >
-> Published Windows build for evaluation; some engine paths remain unvalidated. Read the [version notes and known limitations](VERSION.md).
+> Windows and Linux x64 builds are available for evaluation. Backend coverage varies by platform. Read the [version notes and known limitations](VERSION.md).
 
 [![Library workspace · folders, sound list, waveform and analysis.](website/assets/showcase/library.webp)](website/assets/showcase/library.webp)
 
@@ -74,7 +77,7 @@ Follow each stage in the analysis queue, pause or resume work, and manage model-
 
 The published application build is **Windows x64**. The portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
 
-1. [Download CyTools AudioLibrary 0.1.7](https://github.com/MrMybal/CyTools_AudioLibrary/releases/download/v0.1.7/CyTools_AudioLibrary-0.1.7-windows-x64.zip).
+1. [Download CyTools AudioLibrary 0.1.9](https://github.com/MrMybal/CyTools_AudioLibrary/releases/download/v0.1.9/CyTools_AudioLibrary-0.1.9-win-x64-portable.zip).
 2. Extract the complete ZIP into a writable folder. Keep `app/` and `runtime/` beside the launcher.
 3. Open **CyTools_AudioLibrary.exe**. Use the installation/model workspace for the components you need; review each component licence and any provider access conditions before download.
 
