@@ -75,7 +75,7 @@ Follow each stage in the analysis queue, pause or resume work, and manage model-
 
 ## Installation
 
-The published application build is **Windows x64**. The portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
+Releases include builds for **Windows x64** and **Linux x64**. Each portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
 
 1. [Download CyTools AudioLibrary 0.1.9](https://github.com/MrMybal/CyTools_AudioLibrary/releases/download/v0.1.9/CyTools_AudioLibrary-0.1.9-win-x64-portable.zip).
 2. Extract the complete ZIP into a writable folder. Keep `app/` and `runtime/` beside the launcher.
@@ -83,7 +83,7 @@ The published application build is **Windows x64**. The portable ZIP includes it
 
 No machine Python is needed just to open the portable application. Source setup and some optional engine installers require additional tools such as Git. Keep the full release folder; the standalone `.exe` or an `app` update ZIP alone is not a complete installation.
 
-Windows x64 is tested; the Linux launcher is unvalidated. Semantic search requires separately installed compatible models and the AI engine. Some model licences restrict commercial use. File Tools can rename files or write metadata only when explicitly requested.
+The packaged launcher was checked on Windows x64 and Ubuntu 24.04 under WSL 2. Semantic search requires separately installed compatible models and the AI engine. Some model licences restrict commercial use. File Tools can rename files or write metadata only when explicitly requested.
 
 ### Updates and data
 
@@ -188,8 +188,7 @@ runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_
 ```
 
 Export wanted task files before `cy_finish_task`. Task cleanup preserves original inputs,
-installed models, conversations and persistent project documents. Windows x64 is the
-validated platform for this update; Linux/macOS native builds require target validation.
+installed models, conversations and persistent project documents.
 
 ## Shared models with CyModelHub
 
