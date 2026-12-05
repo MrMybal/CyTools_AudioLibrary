@@ -12,7 +12,7 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Version de l’application</sub><br><a href="https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest"><strong>0.1.9</strong></a><br><strong>EXPÉRIMENTAL</strong></p>
+      <p><sub>Version de l’application</sub><br><a href="https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest"><strong>0.1.10</strong></a><br><strong>EXPÉRIMENTAL</strong></p>
       <p><a href="https://github.com/MrMybal/CyTools_AudioLibrary/releases/latest"><strong>Télécharger</strong></a><br><sub>Windows x64 · Linux x64</sub></p>
     </td>
   </tr>
@@ -33,7 +33,7 @@ Maintenance : **Cyberalien**.
 
 Explorez votre collection sonore avec les formes d’onde, les tags et la recherche en langage naturel. Vos dossiers restent à leur place. Pour les sound designers, les monteurs et toute personne qui travaille avec une collection de sons.
 
-> **EXPÉRIMENTAL · 0.1.9**
+> **EXPÉRIMENTAL · 0.1.10**
 >
 > Version Windows publiée pour évaluation ; certains parcours des moteurs restent à valider. Consultez les [notes de version et limites connues](VERSION.fr.md).
 
@@ -77,7 +77,7 @@ Suivez les étapes dans la file d’analyse, mettez le travail en pause ou repre
 
 Les releases proposent des versions **Windows x64** et **Linux x64**. Chaque ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
 
-1. [Téléchargez CyTools AudioLibrary 0.1.9](https://github.com/MrMybal/CyTools_AudioLibrary/releases/download/v0.1.9/CyTools_AudioLibrary-0.1.9-win-x64-portable.zip).
+1. [Téléchargez CyTools AudioLibrary 0.1.10](https://github.com/MrMybal/CyTools_AudioLibrary/releases/download/v0.1.10/CyTools_AudioLibrary-0.1.10-win-x64-portable.zip).
 2. Extrayez le ZIP complet dans un dossier accessible en écriture. Gardez `app/` et `runtime/` à côté du lanceur.
 3. Lancez **CyTools_AudioLibrary.exe**. Utilisez l’espace d’installation/modèles pour les composants nécessaires ; consultez leurs licences et conditions d’accès avant le téléchargement.
 
@@ -119,7 +119,7 @@ Les dépendances de base exactes sont dans [app/requirements.txt](app/requiremen
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyToolsCore 0.14.2](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
+| [CyToolsCore 0.15.1](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
 | [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | CLI, JSONL, HTTP et MCP natifs. |
 | [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT](LICENCES/CyUI-MIT.txt) | Modules Python d’interface sélectionnés et inclus. |
 | [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](LICENCES/CyDoc-MIT.txt) | Lecteur local inclus ; Node/npm servent uniquement à la rédaction/génération. |
@@ -184,7 +184,7 @@ Installez le paquet Windows complet pour remplacer le runtime natif ; les mises 
 de l’application seule refusent l’ancien ABI. Pour une mise à niveau locale des sources :
 
 ```powershell
-runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.2-py3-none-win_amd64.whl
+runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.15.1-py3-none-win_amd64.whl
 ```
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées
@@ -192,7 +192,7 @@ originales, modèles installés, conversations et documents de projet persistant
 
 ## Modèles partagés avec CyModelHub
 
-Avec CyToolsCore 0.14.2, l’application enregistre ses modèles locaux dans le catalogue
+Avec CyToolsCore 0.15.1, l’application enregistre ses modèles locaux dans le catalogue
 CyModelHub en arrière-plan à l’ouverture. Elle réutilise les chemins partagés des modèles
 compatibles qu’elle peut vérifier. L’onglet Options affiche le statut et permet de relancer
 la synchronisation. Le service CyModelHub s’installe séparément.
@@ -200,3 +200,7 @@ la synchronisation. Le service CyModelHub s’installe séparément.
 [Moteurs locaux et distants CyEIP](app/Docs/EnginePeer.fr.md).
 
 [Premiers pas dans le manuel hors ligne](app/Documentation/Documentation.html#/fr/overview/getting-started). Dans l’application, appuyez sur **F1** pour ouvrir l’aide locale.
+
+## Découverte MCP
+
+Code Mode et l’index documentaire à la demande sont actifs avec CyToolsCore 0.15.1. Utiliser `cy_tools_search` avec `view: "documentation"`, `cy_resources_read` pour le guide IA et `cy_tools_execute` pour enchaîner des opérations. Le catalogue historique est accessible avec `--mcp-catalog direct`.

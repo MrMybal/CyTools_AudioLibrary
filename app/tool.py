@@ -514,4 +514,5 @@ if __name__ == '__main__':
         raise SystemExit(serve(create_runtime, sys.argv[1:]))
     argv = sys.argv[1:]
     if '--data-dir' not in argv: argv = ['--data-dir', str(ROOT/'data/jobs'), *argv]
-    raise SystemExit(run_cli(create_runtime, argv))
+    from mcp_documentation import mcp_options
+    raise SystemExit(run_cli(create_runtime, argv, **mcp_options(argv)))

@@ -92,7 +92,7 @@ https://github.com/MrMybal/CyDoc
 Revision: 6ddf9a582defb2f11fbb3f992afef6f98dcadc93
 
 CyToolsCore 0.14.1 native communication: https://github.com/MrMybal/CyToolsCore
-CyMCPSDK 0.7.1 (MIT): https://github.com/MrMybal/CyMCPSDK
+CyMCPSDK 0.8.0 (MIT): https://github.com/MrMybal/CyMCPSDK
 Native dependency notices: CyMCPSDK-MIT.txt, nlohmann-json-MIT.txt, cpp-httplib-MIT.txt, PicoSHA2-MIT.txt
 
 CyMCPSDK native revision: 34d4bcae126bc83d1a2925b5047dac36e3d09d92
